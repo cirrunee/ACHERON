@@ -13,7 +13,7 @@ license terms. It does not transfer their ownership to cirrune.
 | Shiboken | 6.8.3 | Qt Python bindings support | LGPLv3 option; same Qt source distribution |
 | Python | 3.12.14 (build runtime) | Bundled interpreter | PSF license; https://www.python.org/downloads/source/ |
 | PyInstaller | 6.16.0 | Packaging/bootloader | GPL with bootloader exception; https://pyinstaller.org/en/stable/license.html |
-| pytest | 8.3.5 | Development tests; not part of runtime UI | MIT; https://github.com/pytest-dev/pytest |
+| pytest | 9.2.0 | Development tests; not part of runtime UI | MIT; https://github.com/pytest-dev/pytest |
 | Zig / Clang / LLD | Zig 0.13.0 toolchain | Development fixture compilation | Respective toolchain licenses; not included in the portable runtime |
 | llama.cpp | b10809 | CHARON CPU and Vulkan inference engines | MIT; https://github.com/ggml-org/llama.cpp/tree/b10809 |
 | Qwen2.5-Coder Instruct GGUF | 1.5B, 7B, 14B Q4_K_M | Real local coding models; full CHARON package includes 7B | Apache-2.0; https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF |
