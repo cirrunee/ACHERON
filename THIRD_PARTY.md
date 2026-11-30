@@ -9,8 +9,8 @@ license terms. It does not transfer their ownership to cirrune.
 | Component | Version used | Role | License/source |
 |---|---|---|---|
 | iced-x86 | 1.22.0 | x86-64 instruction decoding and effects | MIT; https://github.com/icedland/iced |
-| Qt / PySide6 Essentials | 6.12.0 | Desktop widgets and rendering | LGPLv3 option; https://doc.qt.io/qtforpython-6/licenses.html |
-| Shiboken | 6.12.0 | Qt Python bindings support | LGPLv3 option; same Qt source distribution |
+| Qt / PySide6 Essentials | 6.9.3 | Desktop widgets and rendering | LGPLv3 option; https://doc.qt.io/qtforpython-6/licenses.html |
+| Shiboken | 6.9.3 | Qt Python bindings support | LGPLv3 option; same Qt source distribution |
 | Python | 3.12.14 (build runtime) | Bundled interpreter | PSF license; https://www.python.org/downloads/source/ |
 | PyInstaller | 6.22.3 | Packaging/bootloader | GPL with bootloader exception; https://pyinstaller.org/en/stable/license.html |
 | pytest | 8.3.5 | Development tests; not part of runtime UI | MIT; https://github.com/pytest-dev/pytest |
