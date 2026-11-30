@@ -16,6 +16,7 @@ from .x64 import X64Architecture, X86Architecture
 
 ENGINE_VERSION = "0.2.0"
 SCHEMA_VERSION = 1
+DECODER_VERSION = "iced-x86 1.22.0"
 CAPABILITIES = {
     "implemented": ["pe32-pe32plus-metadata", "x64-decode", "x86-decode", "file-inspection", "function-discovery", "normal-cfg", "air-l-subset",
                     "register-liveness", "reaching-definitions", "def-use", "machine-state-pseudocode", "sqlite-projects", "desktop-ui"],
@@ -39,6 +40,7 @@ class Project:
     limits: Limits = field(default_factory=Limits)
     annotations: list[dict] = field(default_factory=list)
     hypotheses: list[dict] = field(default_factory=list)
+    decoder_version: str = DECODER_VERSION
 
     def function(self, address: int) -> Function:
         for function in self.functions:
@@ -47,7 +49,7 @@ class Project:
         raise AnalysisError(f"No discovered function at {address:#x}; use analyze --seed for an explicit entry")
 
     def snapshot(self) -> dict:
-        return {"schema": SCHEMA_VERSION, "engine": ENGINE_VERSION, "decoder": "iced-x86 1.22.0",
+        return {"schema": SCHEMA_VERSION, "engine": ENGINE_VERSION, "decoder": self.decoder_version,
                 "capabilities": CAPABILITIES, "binary": self.binary, "image": self.image,
                 "functions": plain(self.functions), "references": self.references,
                 "diagnostics": self.diagnostics, "limits": plain(self.limits)}
@@ -76,7 +78,7 @@ class Project:
                     connection.execute("CREATE TABLE annotations (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
                     connection.execute("CREATE TABLE hypotheses (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
                     connection.executemany("INSERT INTO metadata VALUES (?, ?)", [("schema", "1"), ("engine", ENGINE_VERSION),
-                                           ("sha256", self.binary["sha256"]), ("decoder", "iced-x86 1.22.0")])
+                                           ("sha256", self.binary["sha256"]), ("decoder", self.decoder_version)])
                     connection.execute("INSERT INTO artifacts VALUES (?, ?)", ("snapshot", payload))
                     for table, values in (("annotations", self.annotations), ("hypotheses", self.hypotheses)):
                         connection.executemany(f"INSERT INTO {table}(payload) VALUES (?)", [(canonical_json(v),) for v in values])
@@ -152,6 +154,9 @@ def _restore(snapshot: dict, limits: Limits) -> Project:
         raise AnalysisError("Unsupported project schema/engine; migration required")
     if len(snapshot["functions"]) > limits.max_functions:
         raise AnalysisError("Project function budget exceeded")
+    decoder_version = snapshot.get("decoder", "unknown")
+    if not isinstance(decoder_version, str) or not decoder_version:
+        raise AnalysisError("Invalid persisted decoder version")
 
     def evidence(value: dict) -> Evidence:
         return Evidence(Status(value["status"]), value["source"], value["confidence"], tuple(value["addresses"]), value["detail"])
@@ -200,7 +205,8 @@ def _restore(snapshot: dict, limits: Limits) -> Project:
     # Caller-supplied limits govern reload. Never trust larger stored budgets.
     stored = Limits(**snapshot["limits"])
     bounded = Limits(**{key: min(value, getattr(limits, key)) for key, value in plain(stored).items()})
-    return Project(snapshot["binary"], snapshot["image"], functions, snapshot["references"], snapshot["diagnostics"], bounded)
+    return Project(snapshot["binary"], snapshot["image"], functions, snapshot["references"], snapshot["diagnostics"], bounded,
+                   decoder_version=decoder_version)
 
 
 def analyze(path: str | Path, *, limits: Limits = Limits(), seeds: tuple[int, ...] = (), progress: Callable[[str], None] | None = None) -> Project:
