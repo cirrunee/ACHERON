@@ -18,7 +18,7 @@ recover information erased by compilation and never labels output original sourc
 
 Use Python 3.11+ with typed dataclasses and protocols for the first analysis core,
 CLI and scripting API. Use the MIT-licensed, Rust-backed iced-x86 decoder, pinned
-to 1.21.0. Python offers memory-safe parsing, straightforward graph algorithms,
+to 1.22.0. Python offers memory-safe parsing, straightforward graph algorithms,
 inspection and a native scripting interface. Its object overhead and GIL are real
 limits: enforce budgets, measure before expanding workloads, and move hot passes
 to Rust behind the same serialized contracts when justified. Do not implement a

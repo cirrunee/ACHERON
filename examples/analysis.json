@@ -42,7 +42,7 @@
       "dynamic-analysis"
     ]
   },
-  "decoder": "iced-x86 1.21.0",
+  "decoder": "iced-x86 1.22.0",
   "diagnostics": [
     "Runtime-function ranges parsed; unwind opcodes and exception CFG edges unsupported",
     "debug/PDB: directory mapped; semantic parsing unsupported in v0.1"
