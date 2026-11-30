@@ -8,11 +8,11 @@ license terms. It does not transfer their ownership to cirrune.
 
 | Component | Version used | Role | License/source |
 |---|---|---|---|
-| iced-x86 | 1.21.0 | x86-64 instruction decoding and effects | MIT; https://github.com/icedland/iced |
-| Qt / PySide6 Essentials | 6.8.3 | Desktop widgets and rendering | LGPLv3 option; https://doc.qt.io/qtforpython-6/licenses.html |
-| Shiboken | 6.8.3 | Qt Python bindings support | LGPLv3 option; same Qt source distribution |
+| iced-x86 | 1.22.0 | x86-64 instruction decoding and effects | MIT; https://github.com/icedland/iced |
+| Qt / PySide6 Essentials | 6.12.0 | Desktop widgets and rendering | LGPLv3 option; https://doc.qt.io/qtforpython-6/licenses.html |
+| Shiboken | 6.12.0 | Qt Python bindings support | LGPLv3 option; same Qt source distribution |
 | Python | 3.12.14 (build runtime) | Bundled interpreter | PSF license; https://www.python.org/downloads/source/ |
-| PyInstaller | 6.16.0 | Packaging/bootloader | GPL with bootloader exception; https://pyinstaller.org/en/stable/license.html |
+| PyInstaller | 6.22.3 | Packaging/bootloader | GPL with bootloader exception; https://pyinstaller.org/en/stable/license.html |
 | pytest | 8.3.5 | Development tests; not part of runtime UI | MIT; https://github.com/pytest-dev/pytest |
 | Zig / Clang / LLD | Zig 0.13.0 toolchain | Development fixture compilation | Respective toolchain licenses; not included in the portable runtime |
 | llama.cpp | b10809 | CHARON CPU and Vulkan inference engines | MIT; https://github.com/ggml-org/llama.cpp/tree/b10809 |

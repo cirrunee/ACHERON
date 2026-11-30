@@ -47,7 +47,7 @@ class Project:
         raise AnalysisError(f"No discovered function at {address:#x}; use analyze --seed for an explicit entry")
 
     def snapshot(self) -> dict:
-        return {"schema": SCHEMA_VERSION, "engine": ENGINE_VERSION, "decoder": "iced-x86 1.21.0",
+        return {"schema": SCHEMA_VERSION, "engine": ENGINE_VERSION, "decoder": "iced-x86 1.22.0",
                 "capabilities": CAPABILITIES, "binary": self.binary, "image": self.image,
                 "functions": plain(self.functions), "references": self.references,
                 "diagnostics": self.diagnostics, "limits": plain(self.limits)}
@@ -76,7 +76,7 @@ class Project:
                     connection.execute("CREATE TABLE annotations (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
                     connection.execute("CREATE TABLE hypotheses (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
                     connection.executemany("INSERT INTO metadata VALUES (?, ?)", [("schema", "1"), ("engine", ENGINE_VERSION),
-                                           ("sha256", self.binary["sha256"]), ("decoder", "iced-x86 1.21.0")])
+                                           ("sha256", self.binary["sha256"]), ("decoder", "iced-x86 1.22.0")])
                     connection.execute("INSERT INTO artifacts VALUES (?, ?)", ("snapshot", payload))
                     for table, values in (("annotations", self.annotations), ("hypotheses", self.hypotheses)):
                         connection.executemany(f"INSERT INTO {table}(payload) VALUES (?)", [(canonical_json(v),) for v in values])

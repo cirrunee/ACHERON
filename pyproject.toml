@@ -8,13 +8,13 @@ version = "0.4.0"
 description = "ACHERON — Binary Analysis & Decompilation Platform"
 authors = [{name = "cirrune"}]
 requires-python = ">=3.11"
-dependencies = ["iced-x86==1.21.0"]
+dependencies = ["iced-x86==1.22.0"]
 license = {text = "MIT"}
 
 [project.optional-dependencies]
 test = ["pytest==8.3.5"]
-desktop = ["PySide6-Essentials==6.8.3"]
-build = ["pyinstaller==6.16.0"]
+desktop = ["PySide6-Essentials==6.12.0"]
+build = ["pyinstaller==6.22.3"]
 
 [project.scripts]
 acheron = "acheron.cli:main"
